@@ -1,0 +1,13 @@
+[Unit]
+Description=Keep gamepads awake (prevents idle USB re-enumeration)
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/gamepad-keepalive.sh
+Restart=always
+RestartSec=2
+Environment=GAMEPAD_KEEPALIVE_VERBOSE=0
+
+[Install]
+WantedBy=default.target
